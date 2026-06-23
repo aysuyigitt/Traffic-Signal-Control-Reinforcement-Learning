@@ -1,0 +1,43 @@
+project:
+  name: "DQN Tabanlı Akıllı Trafik Işığı Optimizasyonu ve Ambulans Önceliklendirme Sistemi"
+  seed: 42
+
+environment:
+  fps: 60
+  green_seconds: 4
+  yellow_seconds: 1.5
+  min_green_steps: 2
+  max_steps: 40
+  action_space: 4
+  state_size: 13
+
+dqn:
+  episodes: 300
+  max_steps: 40
+  batch_size: 32
+  gamma: 0.95
+  learning_rate: 0.001
+  epsilon_start: 1.0
+  epsilon_min: 0.05
+  epsilon_decay: 0.995
+  replay_memory_size: 2000
+  target_update_freq: 50
+  model_path: "dqn_traffic_model.pth"
+
+ppo:
+  episodes: 300
+  max_steps: 40
+  gamma: 0.95
+  learning_rate: 0.0003
+  eps_clip: 0.2
+  k_epochs: 4
+  model_path: "ppo_model.pth"
+
+evaluation:
+  test_episodes: 10
+  output_csv: "sonuclar/sonuclar.csv"
+  log_csv: "sonuclar/loglar/evaluate_log.csv"
+
+fixed_time:
+  enabled: true
+  action_order: [0, 1, 2, 3]
